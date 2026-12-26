@@ -27,7 +27,7 @@ In the generated app, set `AIMLAPI_API_KEY` in `.env.local`. Keep the key on the
 ## Publish from your own GitHub organization
 
 1. Fork or copy this repository. Set `homepage` in [registry.json](registry.json) to your repository URL. Keep the display name `AI/ML API` and gateway ID `aimlapi`.
-2. Review [the endpoint and default model](gateways/aimlapi/item.ts) and [the catalog filter](gateways/aimlapi/src/gateway/models.ts). The filter keeps Chat Completions models tagged for chat. Other endpoints can use the same model IDs.
+2. Review [the default model](gateways/aimlapi/item.ts), [the endpoint and adapter](gateways/aimlapi/src/gateway.ts) and [the catalog filter](gateways/aimlapi/src/gateway/models.ts). The filter keeps Chat Completions models tagged for chat. Other endpoints can use the same model IDs.
 3. Run the checks below, commit your changes and push to your repository. Enable GitHub Actions if needed.
 4. Push a new version tag, for example `git tag v0.1.0 && git push origin v0.1.0`. The [workflow](.github/workflows/registry.yml) publishes both generated JSON files in one GitHub release. Choose a fresh tag for each update.
 5. Copy the **registry index** link from your release into [Create](https://www.chatjs.dev/create?tab=agent) under **Registries → Add registry**. Select **AI/ML API** in **Agent** and copy the browser URL. Replace the Create link above with that URL and update the CLI examples to use your release's **gateway item**.
