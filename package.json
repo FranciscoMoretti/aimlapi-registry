@@ -8,7 +8,7 @@
     "build": "chat-js registry build"
   },
   "devDependencies": {
-    "chat-js": "1.0.0-beta.18",
-    "@chat-js/registry": "0.2.0-beta.26"
+    "chat-js": "1.0.0-beta.19",
+    "@chat-js/registry": "0.2.0-beta.27"
   }
 }
