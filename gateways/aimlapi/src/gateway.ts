@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { GatewayProvider } from "@/chatjs/core/gateway/gateway-provider";
 import type { AiGatewayModel } from "@/chatjs/core/gateway/models";
 import { GatewayRuntime } from "@/chatjs/core/gateway/runtime";
+import { prepareChatRequest } from "./gateway/request";
 import { mapModel } from "./gateway/models";
 
 const baseURL = "https://api.aimlapi.com/v1";
@@ -33,6 +34,7 @@ export class Gateway
       name: this.type,
       baseURL,
       apiKey: this.apiKey(),
+      transformRequestBody: prepareChatRequest,
     })(modelId);
   }
 

@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { prepareChatRequest } from "./gateways/aimlapi/src/gateway/request";
 import { mapModel } from "./gateways/aimlapi/src/gateway/models";
 import index from "./public/r/registry.json";
 import item from "./public/r/aimlapi-gateway.json";
@@ -31,4 +32,13 @@ test("only Chat Completions entries appear when an ID has multiple endpoints", (
   expect(mapModel({ ...entry, type: "anthropic/messages" }, model)).toBeNull();
   expect(mapModel({ ...entry, type: "openai/responses/submit" }, model)).toBeNull();
   expect(mapModel({ ...entry, type, tags: [] }, model)).toBeNull();
+});
+
+test("Luna tool calls use compatible reasoning without changing other requests", () => {
+  const model = "openai/gpt-6-luna";
+  const request = { model, tools: [{ type: "function" }], reasoning_effort: "medium" };
+  expect(prepareChatRequest(request)).toEqual({ ...request, reasoning_effort: "none" });
+  expect(prepareChatRequest({ model, tools: [] })).toEqual({ model, tools: [] });
+  const other = { ...request, model: "other/model" };
+  expect(prepareChatRequest(other)).toEqual(other);
 });

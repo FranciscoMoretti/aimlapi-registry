@@ -1,6 +1,6 @@
 import { defineGatewayItem } from "@chat-js/registry";
 
-const model = "openai/gpt-4.1-mini";
+const model = "openai/gpt-6-luna";
 
 export default defineGatewayItem({
   id: "aimlapi",
